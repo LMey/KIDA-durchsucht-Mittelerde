@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kida-mittelerde
+  namespace: kida-logging
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kida-mittelerde
+  template:
+    metadata:
+      labels:
+        app: kida-mittelerde
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: localhost/kida-mittelerde:0.1.1
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ELASTIC_URL
+              value: https://kida-logs-es-http.kida-logging.svc:9200
+            - name: ELASTIC_CA_FILE
+              value: /run/elastic-ca/ca.crt
+            - name: ELASTIC_API_KEY_FILE
+              value: /run/elastic-key/encoded
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              memory: 96Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          volumeMounts:
+            - name: elastic-ca
+              mountPath: /run/elastic-ca
+              readOnly: true
+            - name: elastic-key
+              mountPath: /run/elastic-key
+              readOnly: true
+      volumes:
+        - name: elastic-ca
+          secret:
+            secretName: kida-logs-es-http-certs-public
+            items:
+              - key: ca.crt
+                path: ca.crt
+        - name: elastic-key
+          secret:
+            secretName: kida-mittelerde-api
+            items:
+              - key: encoded
+                path: encoded
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kida-mittelerde
+  namespace: kida-logging
+spec:
+  selector:
+    app: kida-mittelerde
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

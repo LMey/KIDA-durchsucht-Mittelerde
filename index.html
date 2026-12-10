@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KIDA durchsucht Mittelerde</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>KIDA durchsucht <em>Mittelerde</em></h1>
+      <form method="get" action="/">
+        <label for="q">Figur, Ort oder Fähigkeit</label>
+        <div class="search">
+          <input type="search" id="q" name="q" maxlength="120" placeholder="z. B. Gondor Schildkampf" value="$query" required>
+          <button type="submit">Suchen</button>
+        </div>
+      </form>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="results" aria-label="Suchergebnisse">$results</section>
+    <section class="examples" aria-labelledby="example-title">
+      <h2 id="example-title">Suchbeispiele</h2>
+      <table>
+        <thead><tr><th scope="col">Eingabe</th><th scope="col">Erwarteter Treffer</th><th scope="col">Warum?</th></tr></thead>
+        <tbody>$examples</tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
