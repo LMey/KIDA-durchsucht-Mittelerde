@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="412" viewBox="0 0 1160 412" role="img" aria-labelledby="title description">
+  <title id="title">Architektur des KIDA Search Labs</title>
+  <desc id="description">Der Browser verbindet sich über Port 5601 mit Kibana und über Port 8080 mit der Python-WebApp. App und Kibana greifen per HTTPS auf Elasticsearch zu. Der ECK-Operator verwaltet Kibana und Elasticsearch. Elasticsearch speichert Daten auf einem persistenten Volume. Die Elastic-Komponenten sind blau gruppiert.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; fill: #14283b; }
+      .group { font-size: 15px; font-weight: 650; }
+      .node { font-size: 16px; font-weight: 650; text-anchor: middle; }
+      .detail { font-size: 12px; text-anchor: middle; fill: #455970; }
+      .edge { stroke: #43556a; stroke-width: 1.8; }
+      .label { font-size: 12px; text-anchor: middle; fill: #384b61; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1158" height="410" rx="22" fill="#ffffff" stroke="#d8e2eb"/>
+  <rect x="279" y="25" width="852" height="362" rx="16" fill="#f5f8fa" stroke="#a9bbcc"/>
+  <text x="302" y="54" class="group">Podman-VM · kind-Cluster kida-lab</text>
+  <rect x="590" y="76" width="518" height="238" rx="14" fill="#eaf3ff" stroke="#83aadb"/>
+  <text x="614" y="104" class="group" style="fill:#184a82">Elastic Stack und ECK</text>
+
+  <g fill="#fff" stroke="#98aabc">
+    <rect x="31" y="235" width="174" height="62" rx="10"/>
+    <rect x="890" y="329" width="183" height="42" rx="9"/>
+  </g>
+  <rect x="315" y="235" width="185" height="62" rx="10" fill="#e0f3e8" stroke="#79ad91"/>
+  <g fill="#fff" stroke="#719ed2">
+    <rect x="620" y="126" width="186" height="55" rx="10"/>
+    <rect x="620" y="235" width="186" height="62" rx="10"/>
+    <rect x="888" y="126" width="184" height="55" rx="10"/>
+  </g>
+
+  <line x1="205" y1="244" x2="611.18" y2="156.68" class="edge"/>
+  <polygon points="619,155 611.91,160.10 610.44,153.26" fill="#43556a"/>
+  <line x1="205" y1="266" x2="306.00" y2="266.00" class="edge"/>
+  <polygon points="314,266 306.00,269.50 306.00,262.50" fill="#43556a"/>
+  <line x1="500" y1="266" x2="611.00" y2="266.00" class="edge"/>
+  <polygon points="619,266 611.00,269.50 611.00,262.50" fill="#43556a"/>
+  <line x1="714" y1="181" x2="714.00" y2="226.00" class="edge"/>
+  <polygon points="714,234 710.50,226.00 717.50,226.00" fill="#43556a"/>
+  <line x1="888" y1="153" x2="815.00" y2="153.00" class="edge"/>
+  <polygon points="807,153 815.00,149.50 815.00,156.50" fill="#43556a"/>
+  <line x1="931" y1="181" x2="801.46" y2="231.11" class="edge"/>
+  <polygon points="794,234 800.20,227.85 802.72,234.38" fill="#43556a"/>
+  <line x1="806" y1="280" x2="882.88" y2="344.84" class="edge"/>
+  <polygon points="889,350 880.63,347.52 885.14,342.17" fill="#43556a"/>
+
+  <text x="406" y="188" class="label">Port-Forward 5601</text>
+  <rect x="208" y="243" width="104" height="15" rx="4" fill="#ffffff"/>
+  <text x="260" y="254" class="label">Port-Forward 8080</text>
+  <text x="559" y="251" class="label">HTTPS</text>
+  <text x="559" y="289" class="label">Lese-Key</text>
+  <text x="741" y="214" class="label">HTTPS</text>
+
+  <text x="118" y="262" class="node">Browser</text>
+  <text x="118" y="281" class="detail">macOS</text>
+  <text x="407" y="262" class="node">Python-WebApp</text>
+  <text x="407" y="281" class="detail">Kubernetes-Pod</text>
+  <text x="713" y="159" class="node">Kibana</text>
+  <text x="713" y="272" class="node">Elasticsearch</text>
+  <text x="980" y="159" class="node">ECK-Operator</text>
+  <text x="981" y="355" class="node">Persistentes Volume</text>
+</svg>
